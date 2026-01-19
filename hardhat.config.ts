@@ -32,6 +32,15 @@ const config: HardhatUserConfig = {
           apiUrl: "https://api.etherscan.io/v2/api",
         }
       }
+    },
+    167013: {
+      name: "Taiko Hoodi",
+      blockExplorers: {
+        etherscan: {
+          url: "https://hoodi.taikoscan.io/",
+          apiUrl: "https://api.etherscan.io/v2/api",
+        }
+      }
     }
   },
   solidity: {
@@ -70,18 +79,41 @@ const config: HardhatUserConfig = {
       type: "edr-simulated",
       chainType: "op",
     },
-    sepolia: {
+    anvil: {
       type: "http",
+      chainId: 31337,
       chainType: "l1",
-      url: process.env.SEPOLIA_RPC_URL || "",
-      accounts: process.env.SEPOLIA_PRIVATE_KEY ? [process.env.SEPOLIA_PRIVATE_KEY] : [],
+      url: "http://127.0.0.1:8545",
+      accounts: [
+        // Anvil's account #0 private key
+        "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80",
+      ],
     },
-    mainnet: {
-      type: "http",
-      chainType: "l1",
-      url: process.env.MAINNET_RPC_URL || "",
-      accounts: process.env.MAINNET_PRIVATE_KEY ? [process.env.MAINNET_PRIVATE_KEY] : [],
-    },
+    ...(process.env.SEPOLIA_RPC_URL ? {
+      sepolia: {
+        type: "http",
+        chainType: "l1",
+        url: process.env.SEPOLIA_RPC_URL,
+        accounts: process.env.SEPOLIA_PRIVATE_KEY ? [process.env.SEPOLIA_PRIVATE_KEY] : [],
+      },
+    } : {}),
+    ...(process.env.MAINNET_RPC_URL ? {
+      mainnet: {
+        type: "http",
+        chainType: "l1",
+        url: process.env.MAINNET_RPC_URL,
+        accounts: process.env.MAINNET_PRIVATE_KEY ? [process.env.MAINNET_PRIVATE_KEY] : [],
+      },
+    } : {}),
+    ...(process.env.TAIKO_HOODI_RPC_URL ? {
+      taikohoodi: {
+        type: "http",
+        chainId: 167013,
+        chainType: "op",
+        url: process.env.TAIKO_HOODI_RPC_URL,
+        accounts: process.env.TAIKO_HOODI_PRIVATE_KEY ? [process.env.TAIKO_HOODI_PRIVATE_KEY] : [],
+      },
+    } : {}),
   },
 };
 
