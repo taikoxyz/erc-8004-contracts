@@ -25,9 +25,9 @@ const IMPLEMENTATION_SALTS = {
  * Expected vanity proxy addresses
  */
 const PROXIES = {
-  identityRegistry: "0x8004A818BFB912233c491871b3d84c89A494BD9e",
-  reputationRegistry: "0x8004B663056A597Dffe9eCcC1965A193B7388713",
-  validationRegistry: "0x8004Cb1BF31DAf7788923b405b754f57acEB4272",
+  identityRegistry: "0x8004Ac1BAA1Aa6B0D560a7Be6d32fe2f758b54f2",
+  reputationRegistry: "0x8004BeBB718920854944ADdDeB6e431E117bBc44",
+  validationRegistry: "0x8004C0f2406207C77Ee28EBf7a2BC7F014fb013F",
 } as const;
 
 /**

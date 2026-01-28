@@ -22,7 +22,7 @@ contract MinimalUUPS is OwnableUpgradeable, UUPSUpgradeable {
     }
 
     function initialize(address identityRegistry_) public initializer {
-        __Ownable_init(address(0x547289319C3e6aedB179C0b8e8aF0B5ACd062603));
+        __Ownable_init(address(0x01ae790382bFE848DDbAF8045c309783C7F044a9));
         __UUPSUpgradeable_init();
         _identityRegistry = identityRegistry_;
     }
